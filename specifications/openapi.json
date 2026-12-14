@@ -1,0 +1,5140 @@
+{
+  "components": {
+    "schemas": {
+      "AnswerOption": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "AnswerOption",
+        "type": "object"
+      },
+      "Body_check_material_duplicate_materials_duplicates_check_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_check_material_duplicate_materials_duplicates_check_post",
+        "type": "object"
+      },
+      "Body_upload_material_spaces__space_id__materials_post": {
+        "properties": {
+          "authors": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 5000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "Файл PDF, DOCX или TXT",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "По умолчанию имя файла без расширения",
+            "title": "Title"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_material_spaces__space_id__materials_post",
+        "type": "object"
+      },
+      "Body_upload_materials_api_v1_materials_upload_post": {
+        "properties": {
+          "files": {
+            "description": "От 1 до 5 PDF, DOCX или TXT",
+            "items": {
+              "format": "binary",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Files",
+            "type": "array"
+          },
+          "space_id": {
+            "description": "UUID своего целевого пространства",
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "space_id",
+          "files"
+        ],
+        "title": "Body_upload_materials_api_v1_materials_upload_post",
+        "type": "object"
+      },
+      "CatalogMaterialRead": {
+        "properties": {
+          "additions_count": {
+            "title": "Additions Count",
+            "type": "integer"
+          },
+          "authors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size Bytes"
+          },
+          "file_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Type"
+          },
+          "file_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Url"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "subject_id",
+          "user_id",
+          "title",
+          "is_public",
+          "file_url",
+          "file_type",
+          "created_at",
+          "additions_count"
+        ],
+        "title": "CatalogMaterialRead",
+        "type": "object"
+      },
+      "ChoiceCorrections": {
+        "additionalProperties": false,
+        "properties": {
+          "incorrect_option_ids": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[\\w-]+$",
+              "type": "string"
+            },
+            "title": "Incorrect Option Ids",
+            "type": "array"
+          },
+          "missed_option_ids": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[\\w-]+$",
+              "type": "string"
+            },
+            "title": "Missed Option Ids",
+            "type": "array"
+          },
+          "type": {
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "missed_option_ids",
+          "incorrect_option_ids"
+        ],
+        "title": "ChoiceCorrections",
+        "type": "object"
+      },
+      "ChoiceSubmission": {
+        "additionalProperties": false,
+        "properties": {
+          "option_ids": {
+            "items": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[\\w-]+$",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Option Ids",
+            "type": "array"
+          },
+          "question_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Question Id",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id",
+          "option_ids"
+        ],
+        "title": "ChoiceSubmission",
+        "type": "object"
+      },
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "quote": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Quote",
+            "type": "string"
+          },
+          "section": {
+            "$ref": "#/components/schemas/SectionReference"
+          }
+        },
+        "required": [
+          "section",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "DashboardMaterialRead": {
+        "properties": {
+          "added_at": {
+            "description": "Последнее добавление в одно из пространств дашборда; created_at — дата оригинала",
+            "format": "date-time",
+            "title": "Added At",
+            "type": "string"
+          },
+          "authors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size Bytes"
+          },
+          "file_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Type"
+          },
+          "file_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Url"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_name": {
+            "title": "Subject Name",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "subject_id",
+          "user_id",
+          "title",
+          "is_public",
+          "file_url",
+          "file_type",
+          "created_at",
+          "subject_name",
+          "added_at"
+        ],
+        "title": "DashboardMaterialRead",
+        "type": "object"
+      },
+      "DashboardRead": {
+        "properties": {
+          "recent_materials": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardMaterialRead"
+            },
+            "title": "Recent Materials",
+            "type": "array"
+          },
+          "spaces": {
+            "items": {
+              "$ref": "#/components/schemas/DashboardSpaceRead"
+            },
+            "title": "Spaces",
+            "type": "array"
+          }
+        },
+        "required": [
+          "spaces",
+          "recent_materials"
+        ],
+        "title": "DashboardRead",
+        "type": "object"
+      },
+      "DashboardSpaceRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_own": {
+            "title": "Is Own",
+            "type": "boolean"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "last_activity_at": {
+            "description": "Создание, подписка или добавление доступного материала",
+            "format": "date-time",
+            "title": "Last Activity At",
+            "type": "string"
+          },
+          "materials_count": {
+            "description": "Число доступных оригиналов и привязок без дублей",
+            "minimum": 0.0,
+            "title": "Materials Count",
+            "type": "integer"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_name": {
+            "title": "Subject Name",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "subject_id",
+          "title",
+          "is_public",
+          "created_at",
+          "subject_name",
+          "is_own",
+          "materials_count",
+          "last_activity_at"
+        ],
+        "title": "DashboardSpaceRead",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "JsonValue": {},
+      "LearnerChoice": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "prompt",
+          "points",
+          "options"
+        ],
+        "title": "LearnerChoice",
+        "type": "object"
+      },
+      "LearnerMatching": {
+        "additionalProperties": false,
+        "properties": {
+          "definitions": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerOption"
+            },
+            "title": "Definitions",
+            "type": "array"
+          },
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "points": {
+            "title": "Points",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerOption"
+            },
+            "title": "Terms",
+            "type": "array"
+          },
+          "type": {
+            "const": "matching",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "prompt",
+          "points",
+          "terms",
+          "definitions"
+        ],
+        "title": "LearnerMatching",
+        "type": "object"
+      },
+      "MatchPair": {
+        "additionalProperties": false,
+        "properties": {
+          "definition_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Definition Id",
+            "type": "string"
+          },
+          "term_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Term Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term_id",
+          "definition_id"
+        ],
+        "title": "MatchPair",
+        "type": "object"
+      },
+      "MatchingCorrections": {
+        "additionalProperties": false,
+        "properties": {
+          "incorrect_pairs": {
+            "items": {
+              "$ref": "#/components/schemas/MatchPair"
+            },
+            "title": "Incorrect Pairs",
+            "type": "array"
+          },
+          "missed_pairs": {
+            "items": {
+              "$ref": "#/components/schemas/MatchPair"
+            },
+            "title": "Missed Pairs",
+            "type": "array"
+          },
+          "type": {
+            "const": "matching",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "missed_pairs",
+          "incorrect_pairs"
+        ],
+        "title": "MatchingCorrections",
+        "type": "object"
+      },
+      "MatchingSubmission": {
+        "additionalProperties": false,
+        "properties": {
+          "pairs": {
+            "items": {
+              "$ref": "#/components/schemas/MatchPair"
+            },
+            "maxItems": 8,
+            "title": "Pairs",
+            "type": "array"
+          },
+          "question_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Question Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "matching",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "question_id",
+          "pairs"
+        ],
+        "title": "MatchingSubmission",
+        "type": "object"
+      },
+      "MaterialDownloadLink": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "expires_at"
+        ],
+        "title": "MaterialDownloadLink",
+        "type": "object"
+      },
+      "MaterialDuplicateRead": {
+        "properties": {
+          "is_duplicate": {
+            "title": "Is Duplicate",
+            "type": "boolean"
+          },
+          "material": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MaterialRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "is_duplicate",
+          "material"
+        ],
+        "title": "MaterialDuplicateRead",
+        "type": "object"
+      },
+      "MaterialPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogMaterialRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "MaterialPage",
+        "type": "object"
+      },
+      "MaterialPrivacyUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "is_public": {
+            "description": "Публикация материала независимо от исходного пространства",
+            "title": "Is Public",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_public"
+        ],
+        "title": "MaterialPrivacyUpdate",
+        "type": "object"
+      },
+      "MaterialRead": {
+        "properties": {
+          "authors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size Bytes"
+          },
+          "file_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Type"
+          },
+          "file_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Url"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "subject_id",
+          "user_id",
+          "title",
+          "is_public",
+          "file_url",
+          "file_type",
+          "created_at"
+        ],
+        "title": "MaterialRead",
+        "type": "object"
+      },
+      "MaterialUpdate": {
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "subject_id": {
+            "description": "UUID существующего предмета; null запрещён",
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "description": "Новое название; null запрещён",
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "title": "MaterialUpdate",
+        "type": "object"
+      },
+      "Me": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "email"
+        ],
+        "title": "Me",
+        "type": "object"
+      },
+      "MyMaterialRead": {
+        "properties": {
+          "authors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authors"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "file_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Size Bytes"
+          },
+          "file_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Type"
+          },
+          "file_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Url"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "description": "Публичность самого материала, независимо от пространства",
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "subject_id",
+          "user_id",
+          "title",
+          "is_public",
+          "file_url",
+          "file_type",
+          "created_at"
+        ],
+        "title": "MyMaterialRead",
+        "type": "object"
+      },
+      "MyMaterialsPage": {
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MyMaterialRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Курсор следующей страницы; null в конце списка",
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more",
+          "limit"
+        ],
+        "title": "MyMaterialsPage",
+        "type": "object"
+      },
+      "PasswordResetConfirm": {
+        "additionalProperties": false,
+        "properties": {
+          "confirm_password": {
+            "format": "password",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Confirm Password",
+            "type": "string",
+            "writeOnly": true
+          },
+          "new_password": {
+            "description": "8–128 символов, минимум одна заглавная латинская/русская буква и спецсимвол, как при регистрации",
+            "format": "password",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "New Password",
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "new_password",
+          "confirm_password"
+        ],
+        "title": "PasswordResetConfirm",
+        "type": "object"
+      },
+      "PasswordResetMessage": {
+        "properties": {
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "title": "PasswordResetMessage",
+        "type": "object"
+      },
+      "PasswordResetRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "description": "Email пользователя. Ответ не раскрывает наличие аккаунта.",
+            "maxLength": 254,
+            "minLength": 3,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "title": "PasswordResetRequest",
+        "type": "object"
+      },
+      "PublicSpacePreviewRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "const": true,
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "materials": {
+            "$ref": "#/components/schemas/SpaceMaterialsPage"
+          },
+          "space_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/app__schemas__space_summary__SpaceSummaryRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Общая выжимка по актуальному набору доступных материалов, иначе null"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "summaries": {
+            "description": "Все сохранённые выжимки доступных материалов пространства, независимо от страницы",
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__space__SpaceSummaryRead"
+            },
+            "title": "Summaries",
+            "type": "array"
+          },
+          "summary_status": {
+            "description": "Общая выжимка: ещё не создана, актуальна или набор доступных источников изменился",
+            "enum": [
+              "not_generated",
+              "ready",
+              "outdated"
+            ],
+            "title": "Summary Status",
+            "type": "string"
+          },
+          "tests": {
+            "description": "Тесты этого пространства по доступным материалам",
+            "items": {
+              "$ref": "#/components/schemas/SpaceTestRead"
+            },
+            "title": "Tests",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "subject_id",
+          "title",
+          "is_public",
+          "created_at",
+          "materials",
+          "tests",
+          "summaries",
+          "summary_status"
+        ],
+        "title": "PublicSpacePreviewRead",
+        "type": "object"
+      },
+      "QuestionReview": {
+        "additionalProperties": false,
+        "properties": {
+          "corrections": {
+            "discriminator": {
+              "mapping": {
+                "matching": "#/components/schemas/MatchingCorrections",
+                "multiple": "#/components/schemas/ChoiceCorrections",
+                "single": "#/components/schemas/ChoiceCorrections"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChoiceCorrections"
+              },
+              {
+                "$ref": "#/components/schemas/MatchingCorrections"
+              }
+            ],
+            "title": "Corrections"
+          },
+          "explanation": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Explanation",
+            "type": "string"
+          },
+          "fraction": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fraction",
+            "type": "number"
+          },
+          "max_points": {
+            "minimum": 1.0,
+            "title": "Max Points",
+            "type": "integer"
+          },
+          "points": {
+            "minimum": 0.0,
+            "title": "Points",
+            "type": "number"
+          },
+          "question_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Question Id",
+            "type": "string"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Citation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "question_id",
+          "fraction",
+          "points",
+          "max_points",
+          "explanation",
+          "corrections",
+          "source"
+        ],
+        "title": "QuestionReview",
+        "type": "object"
+      },
+      "ReviewResult": {
+        "additionalProperties": false,
+        "properties": {
+          "fraction": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Fraction",
+            "type": "number"
+          },
+          "max_points": {
+            "minimum": 1.0,
+            "title": "Max Points",
+            "type": "integer"
+          },
+          "points": {
+            "minimum": 0.0,
+            "title": "Points",
+            "type": "number"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/SectionReference"
+            },
+            "title": "Recommendations",
+            "type": "array"
+          },
+          "review": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionReview"
+            },
+            "title": "Review",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "test_id": {
+            "format": "uuid",
+            "title": "Test Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "test_id",
+          "fraction",
+          "points",
+          "max_points",
+          "review",
+          "recommendations"
+        ],
+        "title": "ReviewResult",
+        "type": "object"
+      },
+      "SectionReference": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[\\w-]+$",
+            "title": "Id",
+            "type": "string"
+          },
+          "material_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "page_number": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Number"
+          },
+          "title": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Title",
+            "type": "string"
+          },
+          "url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "url"
+        ],
+        "title": "SectionReference",
+        "type": "object"
+      },
+      "SpaceCreate": {
+        "properties": {
+          "is_public": {
+            "default": false,
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject_id",
+          "title"
+        ],
+        "title": "SpaceCreate",
+        "type": "object"
+      },
+      "SpaceDetailsRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "materials": {
+            "$ref": "#/components/schemas/SpaceMaterialsPage"
+          },
+          "space_summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/app__schemas__space_summary__SpaceSummaryRead"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Общая выжимка по актуальному набору доступных материалов, иначе null"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "summaries": {
+            "description": "Все сохранённые выжимки доступных материалов пространства, независимо от страницы",
+            "items": {
+              "$ref": "#/components/schemas/app__schemas__space__SpaceSummaryRead"
+            },
+            "title": "Summaries",
+            "type": "array"
+          },
+          "tests": {
+            "description": "Тесты этого пространства по доступным материалам",
+            "items": {
+              "$ref": "#/components/schemas/SpaceTestRead"
+            },
+            "title": "Tests",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "subject_id",
+          "title",
+          "is_public",
+          "created_at",
+          "materials",
+          "tests",
+          "summaries"
+        ],
+        "title": "SpaceDetailsRead",
+        "type": "object"
+      },
+      "SpaceMaterialRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          },
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "material_id",
+          "created_at"
+        ],
+        "title": "SpaceMaterialRead",
+        "type": "object"
+      },
+      "SpaceMaterialsPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MaterialRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "SpaceMaterialsPage",
+        "type": "object"
+      },
+      "SpaceRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_public": {
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "subject_id": {
+            "format": "uuid",
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "subject_id",
+          "title",
+          "is_public",
+          "created_at"
+        ],
+        "title": "SpaceRead",
+        "type": "object"
+      },
+      "SpaceSubscriptionRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "space_id",
+          "created_at"
+        ],
+        "title": "SpaceSubscriptionRead",
+        "type": "object"
+      },
+      "SpaceTestRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "enum": [
+                  "easy",
+                  "medium",
+                  "hard"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difficulty"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "material_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          },
+          "questions_count": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions Count"
+          },
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "material_id",
+          "title",
+          "created_at"
+        ],
+        "title": "SpaceTestRead",
+        "type": "object"
+      },
+      "SpaceUpdate": {
+        "properties": {
+          "is_public": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Public"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "title": "SpaceUpdate",
+        "type": "object"
+      },
+      "SubjectRead": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "SubjectRead",
+        "type": "object"
+      },
+      "SummaryContent": {
+        "additionalProperties": false,
+        "properties": {
+          "conclusions": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Conclusions",
+            "type": "array"
+          },
+          "content": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Content",
+            "type": "string"
+          },
+          "key_definitions": {
+            "items": {
+              "$ref": "#/components/schemas/SummaryDefinition"
+            },
+            "maxItems": 20,
+            "title": "Key Definitions",
+            "type": "array"
+          },
+          "language": {
+            "title": "Language",
+            "type": "string"
+          },
+          "length": {
+            "enum": [
+              "short",
+              "medium",
+              "detailed"
+            ],
+            "title": "Length",
+            "type": "string"
+          },
+          "max_words": {
+            "maximum": 2000.0,
+            "minimum": 1.0,
+            "title": "Max Words",
+            "type": "integer"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SummarySection"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Sections",
+            "type": "array"
+          },
+          "word_count": {
+            "minimum": 1.0,
+            "title": "Word Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "content",
+          "length",
+          "language",
+          "max_words",
+          "word_count",
+          "sections",
+          "key_definitions",
+          "conclusions"
+        ],
+        "title": "SummaryContent",
+        "type": "object"
+      },
+      "SummaryDefinition": {
+        "additionalProperties": false,
+        "properties": {
+          "definition": {
+            "maxLength": 32000,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Definition",
+            "type": "string"
+          },
+          "term": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Term",
+            "type": "string"
+          }
+        },
+        "required": [
+          "term",
+          "definition"
+        ],
+        "title": "SummaryDefinition",
+        "type": "object"
+      },
+      "SummaryGenerate": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "default": "ru",
+            "maxLength": 35,
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+            "title": "Language",
+            "type": "string"
+          },
+          "length": {
+            "default": "detailed",
+            "enum": [
+              "short",
+              "medium",
+              "detailed"
+            ],
+            "title": "Length",
+            "type": "string"
+          },
+          "max_words": {
+            "anyOf": [
+              {
+                "maximum": 2000.0,
+                "minimum": 10.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Words"
+          }
+        },
+        "title": "SummaryGenerate",
+        "type": "object"
+      },
+      "SummaryGeneration": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "space_summary",
+            "title": "Kind",
+            "type": "string"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "parameters": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "title": "Parameters",
+            "type": "object"
+          },
+          "pipeline_version": {
+            "title": "Pipeline Version",
+            "type": "string"
+          },
+          "prompt_version": {
+            "title": "Prompt Version",
+            "type": "string"
+          },
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "provider",
+          "model",
+          "pipeline_version",
+          "prompt_version"
+        ],
+        "title": "SummaryGeneration",
+        "type": "object"
+      },
+      "SummarySection": {
+        "additionalProperties": false,
+        "properties": {
+          "heading": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Heading",
+            "type": "string"
+          },
+          "key_points": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Key Points",
+            "type": "array"
+          }
+        },
+        "required": [
+          "heading",
+          "key_points"
+        ],
+        "title": "SummarySection",
+        "type": "object"
+      },
+      "SummarySource": {
+        "additionalProperties": false,
+        "properties": {
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SummarySourceDocument"
+          }
+        },
+        "required": [
+          "material_id",
+          "source"
+        ],
+        "title": "SummarySource",
+        "type": "object"
+      },
+      "SummarySourceDocument": {
+        "additionalProperties": false,
+        "properties": {
+          "filename": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "pdf",
+              "docx",
+              "txt"
+            ],
+            "title": "Format",
+            "type": "string"
+          },
+          "page_count": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Count"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "exclusiveMinimum": 0.0,
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "text_characters": {
+            "exclusiveMinimum": 0.0,
+            "title": "Text Characters",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "filename",
+          "format",
+          "sha256",
+          "size_bytes",
+          "text_characters"
+        ],
+        "title": "SummarySourceDocument",
+        "type": "object"
+      },
+      "TestAttemptRead": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "matching": "#/components/schemas/MatchingSubmission",
+                  "multiple": "#/components/schemas/ChoiceSubmission",
+                  "single": "#/components/schemas/ChoiceSubmission"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ChoiceSubmission"
+                },
+                {
+                  "$ref": "#/components/schemas/MatchingSubmission"
+                }
+              ]
+            },
+            "title": "Answers",
+            "type": "array"
+          },
+          "completed_at": {
+            "format": "date-time",
+            "title": "Completed At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ReviewResult"
+          },
+          "score": {
+            "description": "Процент набранных баллов, от 0 до 100",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Score",
+            "type": "string"
+          },
+          "test_id": {
+            "format": "uuid",
+            "title": "Test Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "test_id",
+          "score",
+          "completed_at",
+          "result"
+        ],
+        "title": "TestAttemptRead",
+        "type": "object"
+      },
+      "TestCopy": {
+        "additionalProperties": false,
+        "properties": {
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "space_id"
+        ],
+        "title": "TestCopy",
+        "type": "object"
+      },
+      "TestGenerate": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "default": 9,
+            "maximum": 15.0,
+            "minimum": 5.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "difficulty": {
+            "default": "medium",
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "material_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Material Ids",
+            "type": "array"
+          },
+          "types": {
+            "items": {
+              "enum": [
+                "single",
+                "multiple",
+                "matching"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Types",
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "material_ids"
+        ],
+        "title": "TestGenerate",
+        "type": "object"
+      },
+      "TestRead": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "material_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Material Ids",
+            "type": "array"
+          },
+          "questions": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "matching": "#/components/schemas/LearnerMatching",
+                  "multiple": "#/components/schemas/LearnerChoice",
+                  "single": "#/components/schemas/LearnerChoice"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/LearnerChoice"
+                },
+                {
+                  "$ref": "#/components/schemas/LearnerMatching"
+                }
+              ]
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "source_test_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Test Id"
+          },
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "space_id",
+          "source_test_id",
+          "material_ids",
+          "title",
+          "created_at",
+          "questions"
+        ],
+        "title": "TestRead",
+        "type": "object"
+      },
+      "TestSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "answers": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "matching": "#/components/schemas/MatchingSubmission",
+                  "multiple": "#/components/schemas/ChoiceSubmission",
+                  "single": "#/components/schemas/ChoiceSubmission"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ChoiceSubmission"
+                },
+                {
+                  "$ref": "#/components/schemas/MatchingSubmission"
+                }
+              ]
+            },
+            "maxItems": 200,
+            "title": "Answers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answers"
+        ],
+        "title": "TestSubmit",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "app__schemas__space__SpaceSummaryRead": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "length": {
+            "title": "Length",
+            "type": "string"
+          },
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "material_id",
+          "content",
+          "length",
+          "created_at"
+        ],
+        "title": "SpaceSummaryRead",
+        "type": "object"
+      },
+      "app__schemas__space_summary__SpaceSummaryRead": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "generation": {
+            "$ref": "#/components/schemas/SummaryGeneration"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "materials": {
+            "items": {
+              "$ref": "#/components/schemas/SummarySource"
+            },
+            "minItems": 1,
+            "title": "Materials",
+            "type": "array"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "space_id": {
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SummaryContent"
+          },
+          "topic": {
+            "maxLength": 200,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "id",
+          "space_id",
+          "created_at",
+          "materials",
+          "topic",
+          "summary",
+          "generation"
+        ],
+        "title": "SpaceSummaryRead",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "StudyHub API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/catalog/materials/{material_id}/preview": {
+      "get": {
+        "description": "Доступен автору либо при material.is_public=true. JWT проверяется при каждом запросе, включая Range. Публичность пространства, подписка или привязка не открывают приватный материал. Возвращает исходный PDF/DOCX/TXT потоком с inline Content-Disposition, без внутренних путей или перенаправления в хранилище. Range: bytes=0-65535 позволяет запросить часть файла (206); без Range возвращается весь файл потоком (200). Преобразование DOCX в страницы этим методом не выполняется.",
+        "operationId": "preview_material_api_v1_catalog_materials__material_id__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8192,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Range"
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Range",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Range"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Оригинал файла потоком"
+          },
+          "206": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Запрошенная часть файла, Content-Range указывает границы"
+          },
+          "400": {
+            "description": "Неверный синтаксис Range"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "403": {
+            "description": "Чужой приватный материал"
+          },
+          "404": {
+            "description": "Материал или его локальный файл не найден"
+          },
+          "416": {
+            "description": "Range выходит за границы файла"
+          },
+          "422": {
+            "description": "Неверный UUID или слишком длинные заголовки"
+          },
+          "503": {
+            "description": "Ошибка чтения БД или хранилища"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Безопасно просмотреть файл материала целиком или по диапазону байтов",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/catalog/materials/{material_id}/preview-structure": {
+      "get": {
+        "operationId": "preview_structure_api_v1_catalog_materials__material_id__preview_structure_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить страницы и оглавление материала",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/dashboard": {
+      "get": {
+        "description": "Свои пространства и публичные подписки, по последнему доступному добавлению. Лента содержит их оригиналы и доступные привязки, каждый материал один раз. Произвольные материалы общего каталога в личную ленту не входят. Поля таблицы: title, authors, subject_name, file_type, added_at, page_count, file_size_bytes, description. История посещений не ведётся.",
+        "operationId": "get_dashboard_api_v1_dashboard_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "spaces_limit",
+            "required": false,
+            "schema": {
+              "default": 6,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Spaces Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "materials_limit",
+            "required": false,
+            "schema": {
+              "default": 5,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Materials Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка получения дашборда из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить пространства и последние материалы главного экрана",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
+    "/api/v1/materials": {
+      "get": {
+        "operationId": "list_catalog_materials_api_v1_materials_get",
+        "parameters": [
+          {
+            "description": "UUID предмета",
+            "in": "query",
+            "name": "subject_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "UUID предмета",
+              "title": "Subject Id"
+            }
+          },
+          {
+            "description": "Материалы своего или публичного пространства",
+            "in": "query",
+            "name": "space_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Материалы своего или публичного пространства",
+              "title": "Space Id"
+            }
+          },
+          {
+            "description": "Поиск по названию, авторам и описанию",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Поиск по названию, авторам и описанию",
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "date_desc",
+              "enum": [
+                "date_desc",
+                "date_asc",
+                "title_asc",
+                "title_desc",
+                "popular",
+                "size"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Выбранное пространство недоступно"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка получения каталога из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить каталог материалов",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/materials/upload": {
+      "post": {
+        "description": "multipart/form-data: один space_id и повторяющееся поле files (PDF, DOCX, TXT). Названия берутся из имён файлов без расширения; автор и предмет определяются сервером. Текущий лимит размера применяется к каждому файлу. Сохраняются либо все материалы, либо ни один: ошибка любого файла откатывает пачку и удаляет новые файлы. Дубли по содержимому проверяются внутри пачки и во всём каталоге. Результат возвращается в порядке переданных файлов.",
+        "operationId": "upload_materials_api_v1_materials_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_materials_api_v1_materials_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MaterialRead"
+                  },
+                  "title": "Response Upload Materials Api V1 Materials Upload Post",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Один из файлов пустой; вся пачка отменена"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Своё пространство не найдено"
+          },
+          "409": {
+            "description": "Дубли внутри пачки или в каталоге; вся пачка отменена"
+          },
+          "422": {
+            "description": "Нужно 1–5 файлов; неверный UUID, расширение, размер или название"
+          },
+          "503": {
+            "description": "Ошибка хранилища или БД; вся пачка отменена"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Загрузить от 1 до 5 материалов в своё пространство одной пачкой",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/api/v1/materials/{material_id}": {
+      "patch": {
+        "description": "Автор в своём исходном пространстве передаёт title и/или subject_id. Пустое тело, null, лишние поля и несуществующий предмет запрещены. Изменяется оригинал, поэтому новые метаданные видны во всех его привязках. Файл, автор, исходное пространство и его предмет не меняются.",
+        "operationId": "update_material_api_v1_materials__material_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "403": {
+            "description": "Материал не принадлежит пользователю"
+          },
+          "404": {
+            "description": "Материал не найден"
+          },
+          "422": {
+            "description": "Некорректные поля или несуществующий предмет"
+          },
+          "503": {
+            "description": "Ошибка сохранения метаданных"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Изменить название и предмет своего материала",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/api/v1/materials/{material_id}/download-link": {
+      "post": {
+        "operationId": "create_material_download_link_api_v1_materials__material_id__download_link_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Срок действия в секундах",
+            "in": "query",
+            "name": "expires_in",
+            "required": false,
+            "schema": {
+              "default": 300,
+              "description": "Срок действия в секундах",
+              "maximum": 3600,
+              "minimum": 1,
+              "title": "Expires In",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialDownloadLink"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Публичный материал или его файл не найден"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка БД или настройки подписи"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Создать временную ссылку на скачивание",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/materials/{material_id}/file": {
+      "get": {
+        "operationId": "download_catalog_material_api_v1_materials__material_id__file_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "expires",
+            "required": true,
+            "schema": {
+              "minimum": 0,
+              "title": "Expires",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "signature",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[0-9a-f]{64}$",
+              "title": "Signature",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {}
+            },
+            "description": "Файл материала"
+          },
+          "403": {
+            "description": "Ссылка просрочена или подпись неверна"
+          },
+          "404": {
+            "description": "Публичный материал или его файл не найден"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка БД или настройки подписи"
+          }
+        },
+        "summary": "Скачать материал по временной ссылке",
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/api/v1/materials/{material_id}/privacy": {
+      "patch": {
+        "description": "Принимает только is_public: true/false. Публикация файла не публикует его пространство. Каталог читает флаг из БД: после commit материал сразу появляется или исчезает из выдачи. Приватный материал доступен только автору; подписки, привязки и ранее выданные ссылки не дают другим пользователям доступ к скрытому файлу. Файлы не изменяются и не удаляются.",
+        "operationId": "update_material_privacy_api_v1_materials__material_id__privacy_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MaterialPrivacyUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "403": {
+            "description": "Материал принадлежит другому пользователю"
+          },
+          "404": {
+            "description": "Материал не найден"
+          },
+          "422": {
+            "description": "Требуется JSON с булевым is_public"
+          },
+          "503": {
+            "description": "Ошибка сохранения приватности"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Изменить приватность своего материала",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/api/v1/spaces/public/{space_id}/preview": {
+      "get": {
+        "description": "Метаданные пространства, доступные оригиналы и привязки, готовые тесты без ключей ответов, сохранённые выжимки и summary_status. Приватное пространство даёт 404 даже владельцу; подписка не открывает его предпросмотр. not_generated — выжимки нет, ready — сохранённая выжимка соответствует доступным источникам, outdated — состав источников или доступ к ним изменился, её текст скрыт. limit/offset относятся только к materials.items. Файлы и ML для предпросмотра не используются.",
+        "operationId": "preview_public_space_api_v1_spaces_public__space_id__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Материалов на странице",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "description": "Материалов на странице",
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Количество пропускаемых материалов",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Количество пропускаемых материалов",
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSpacePreviewRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Публичное пространство не найдено"
+          },
+          "422": {
+            "description": "Некорректный UUID или параметры страницы"
+          },
+          "503": {
+            "description": "Ошибка чтения сохранённых данных пространства"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Предпросмотр публичного пространства перед добавлением",
+        "tags": [
+          "public-spaces"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/materials/{material_id}": {
+      "delete": {
+        "operationId": "remove_material_from_space_api_v1_spaces__space_id__materials__material_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Своё пространство или связь с материалом не найдены"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка удаления связи из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Отвязать материал от своего пространства",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/summary/export-pdf": {
+      "get": {
+        "description": "Использует сохранённый результат без повторного вызова ML. При изменении состава или закрытии доступа к источникам нужна новая генерация.",
+        "operationId": "export_summary_pdf_api_v1_spaces__space_id__summary_export_pdf_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Своё пространство или сохранённая выжимка не найдены"
+          },
+          "409": {
+            "description": "Генерация уже идёт или состав/доступность материалов изменились"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "БД или ML-сервис недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Скачать сохранённую общую выжимку своего пространства",
+        "tags": [
+          "summaries"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/summary/generate": {
+      "post": {
+        "description": "Синхронно вызывает ML по всем доступным оригиналам и привязкам. JWT в ML не передаётся. Повторная успешная генерация заменяет сохранённую выжимку. Ошибка сохраняет предыдущий результат.",
+        "operationId": "generate_summary_api_v1_spaces__space_id__summary_generate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SummaryGenerate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/app__schemas__space_summary__SpaceSummaryRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Нет доступных материалов"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Своё пространство или сохранённая выжимка не найдены"
+          },
+          "409": {
+            "description": "Генерация уже идёт или состав/доступность материалов изменились"
+          },
+          "413": {
+            "description": "Превышены лимиты"
+          },
+          "415": {
+            "description": "Неподдерживаемый формат"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "502": {
+            "description": "Ошибка контракта ML"
+          },
+          "503": {
+            "description": "БД или ML-сервис недоступны"
+          },
+          "504": {
+            "description": "Истекло время генерации"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Создать и сохранить общую выжимку своего пространства",
+        "tags": [
+          "summaries"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/tests/generate": {
+      "post": {
+        "description": "Выбранные материалы должны быть доступны и находиться в пространстве напрямую или через привязку. Синхронный вызов ML без очереди; ответ содержит сохранённый тест без ключей ответов.",
+        "operationId": "generate_test_api_v1_spaces__space_id__tests_generate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestGenerate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Объект не найден или недоступен"
+          },
+          "409": {
+            "description": "Тест уже скопирован или источники изменились"
+          },
+          "422": {
+            "description": "Некорректные параметры или ответы"
+          },
+          "502": {
+            "description": "Некорректный ответ ML"
+          },
+          "503": {
+            "description": "БД, хранилище или ML недоступны"
+          },
+          "504": {
+            "description": "Истекло время ожидания ML"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Создать и сохранить тест в своём пространстве",
+        "tags": [
+          "tests"
+        ]
+      }
+    },
+    "/api/v1/test-attempts/{attempt_id}": {
+      "get": {
+        "operationId": "get_test_attempt_api_v1_test_attempts__attempt_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "attempt_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Attempt Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestAttemptRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Объект не найден или недоступен"
+          },
+          "409": {
+            "description": "Тест уже скопирован или источники изменились"
+          },
+          "422": {
+            "description": "Некорректные параметры или ответы"
+          },
+          "502": {
+            "description": "Некорректный ответ ML"
+          },
+          "503": {
+            "description": "БД, хранилище или ML недоступны"
+          },
+          "504": {
+            "description": "Истекло время ожидания ML"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить собственный сохранённый результат",
+        "tags": [
+          "tests"
+        ]
+      }
+    },
+    "/api/v1/tests/{test_id}": {
+      "get": {
+        "operationId": "get_test_api_v1_tests__test_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "test_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Test Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Объект не найден или недоступен"
+          },
+          "409": {
+            "description": "Тест уже скопирован или источники изменились"
+          },
+          "422": {
+            "description": "Некорректные параметры или ответы"
+          },
+          "502": {
+            "description": "Некорректный ответ ML"
+          },
+          "503": {
+            "description": "БД, хранилище или ML недоступны"
+          },
+          "504": {
+            "description": "Истекло время ожидания ML"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить доступный тест без ключа ответов",
+        "tags": [
+          "tests"
+        ]
+      }
+    },
+    "/api/v1/tests/{test_id}/copy": {
+      "post": {
+        "operationId": "copy_test_api_v1_tests__test_id__copy_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "test_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Test Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestCopy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Объект не найден или недоступен"
+          },
+          "409": {
+            "description": "Тест уже скопирован или источники изменились"
+          },
+          "422": {
+            "description": "Некорректные параметры или ответы"
+          },
+          "502": {
+            "description": "Некорректный ответ ML"
+          },
+          "503": {
+            "description": "БД, хранилище или ML недоступны"
+          },
+          "504": {
+            "description": "Истекло время ожидания ML"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Скопировать доступный тест в своё пространство",
+        "tags": [
+          "tests"
+        ]
+      }
+    },
+    "/api/v1/tests/{test_id}/submit": {
+      "post": {
+        "operationId": "submit_test_api_v1_tests__test_id__submit_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "test_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Test Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestSubmit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestAttemptRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Объект не найден или недоступен"
+          },
+          "409": {
+            "description": "Тест уже скопирован или источники изменились"
+          },
+          "422": {
+            "description": "Некорректные параметры или ответы"
+          },
+          "502": {
+            "description": "Некорректный ответ ML"
+          },
+          "503": {
+            "description": "БД, хранилище или ML недоступны"
+          },
+          "504": {
+            "description": "Истекло время ожидания ML"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Проверить ответы и сохранить результат прохождения",
+        "tags": [
+          "tests"
+        ]
+      }
+    },
+    "/api/v1/users/me/materials": {
+      "get": {
+        "description": "Только оригиналы с user_id текущего пользователя, включая его приватные материалы. Чужие файлы, подписки и привязки список не расширяют. Поиск без учёта регистра по названию, автору и описанию; %, _ и / ищутся как обычные символы. public/private определяется собственным флагом материала независимо от пространства. Сортировка: created_at DESC, id DESC. Передайте next_cursor из предыдущего ответа с теми же фильтрами; при смене фильтров уберите cursor. Курсор не является снимком БД.",
+        "operationId": "list_my_materials_api_v1_users_me_materials_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "in": "query",
+            "name": "privacy",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "enum": [
+                "all",
+                "public",
+                "private"
+              ],
+              "title": "Privacy",
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID предмета материала",
+            "in": "query",
+            "name": "subject_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "UUID предмета материала",
+              "title": "Subject Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 512,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_-]+$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyMaterialsPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "422": {
+            "description": "Некорректные параметры или курсор"
+          },
+          "503": {
+            "description": "Ошибка чтения материалов из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить свои загруженные материалы с поиском и фильтрами",
+        "tags": [
+          "my-materials"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "me_auth_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Me",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/password/reset-confirm": {
+      "post": {
+        "description": "Передайте Bearer access_token сессии, полученной после перехода по ссылке Supabase. JWT проверяется через JWKS, а Supabase дополнительно проверяет сессию и политику паролей. Email и user_id не принимаются: меняется только пароль владельца токена. Как и updateUser Supabase, метод также допускает действующую обычную сессию пользователя.",
+        "operationId": "confirm_password_reset_auth_password_reset_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetConfirm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordResetMessage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Нет действующего токена или сессии"
+          },
+          "422": {
+            "description": "Некорректные данные"
+          },
+          "429": {
+            "description": "Лимит запросов Supabase; повторить позже"
+          },
+          "502": {
+            "description": "Ошибка связи или неожиданный ответ Supabase"
+          },
+          "503": {
+            "description": "Восстановление пароля не настроено"
+          },
+          "504": {
+            "description": "Истекло время ожидания Supabase"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Установить новый пароль после восстановления",
+        "tags": [
+          "password recovery"
+        ]
+      }
+    },
+    "/auth/password/reset-request": {
+      "post": {
+        "description": "Вход не нужен. Ответ одинаков для существующего и неизвестного email и не гарантирует доставку письма. Адрес возврата берётся только из PASSWORD_RESET_REDIRECT_URL сервера. Отправка и одноразовая проверка ссылки выполняются Supabase.",
+        "operationId": "request_password_reset_auth_password_reset_request_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordResetMessage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Некорректные данные"
+          },
+          "429": {
+            "description": "Лимит запросов Supabase; повторить позже"
+          },
+          "502": {
+            "description": "Ошибка связи или неожиданный ответ Supabase"
+          },
+          "503": {
+            "description": "Восстановление пароля не настроено"
+          },
+          "504": {
+            "description": "Истекло время ожидания Supabase"
+          }
+        },
+        "summary": "Запросить письмо восстановления пароля",
+        "tags": [
+          "password recovery"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/health/db": {
+      "get": {
+        "operationId": "health_db_health_db_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health Db"
+      }
+    },
+    "/materials": {
+      "get": {
+        "operationId": "list_materials_materials_get",
+        "parameters": [
+          {
+            "description": "Своё или публичное пространство, включая добавленные материалы",
+            "in": "query",
+            "name": "space_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Своё или публичное пространство, включая добавленные материалы",
+              "title": "Space Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MaterialRead"
+                  },
+                  "title": "Response List Materials Materials Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Выбранное пространство не найдено или недоступно"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка получения материалов из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить доступные материалы",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/materials/duplicates/check": {
+      "post": {
+        "operationId": "check_material_duplicate_materials_duplicates_check_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_check_material_duplicate_materials_duplicates_check_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialDuplicateRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Пустой файл"
+          },
+          "413": {
+            "description": "Превышен допустимый размер файла"
+          },
+          "415": {
+            "description": "Расширение файла не поддерживается"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка чтения хранилища или БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Проверить файл на дубли во всём каталоге",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/materials/upload-options": {
+      "get": {
+        "operationId": "material_upload_options_materials_upload_options_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить ограничения загрузки",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/materials/{material_id}": {
+      "delete": {
+        "description": "Только автор в своём исходном пространстве. Материал исчезает у автора и из каталога. Если он добавлен в другие пространства, оригинал и файл сохраняются: space_id=null, is_public=false, читать его могут владельцы пространств с сохранёнными привязками. Без привязок запись и локальный файл удаляются физически.",
+        "operationId": "delete_material_materials__material_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Свой материал не найден"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка удаления из хранилища или БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Удалить материал у себя и скрыть из каталога",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/materials/{material_id}/file": {
+      "get": {
+        "operationId": "download_material_materials__material_id__file_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Скачать файл материала",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/materials/{material_id}/preview": {
+      "get": {
+        "operationId": "preview_document_materials__material_id__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить текст документа DOCX",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/spaces": {
+      "get": {
+        "operationId": "list_spaces_spaces_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceRead"
+                  },
+                  "title": "Response List Spaces Spaces Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Spaces",
+        "tags": [
+          "spaces"
+        ]
+      },
+      "post": {
+        "operationId": "create_space_spaces_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Space",
+        "tags": [
+          "spaces"
+        ]
+      }
+    },
+    "/spaces/public": {
+      "get": {
+        "operationId": "list_public_spaces_spaces_public_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceRead"
+                  },
+                  "title": "Response List Public Spaces Spaces Public Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Public Spaces",
+        "tags": [
+          "spaces"
+        ]
+      }
+    },
+    "/spaces/subscribed": {
+      "get": {
+        "operationId": "list_subscribed_spaces_spaces_subscribed_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SpaceRead"
+                  },
+                  "title": "Response List Subscribed Spaces Spaces Subscribed Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Subscribed Spaces",
+        "tags": [
+          "subscriptions"
+        ]
+      }
+    },
+    "/spaces/{space_id}": {
+      "delete": {
+        "operationId": "delete_space_spaces__space_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Удаление заблокировано связанными записями"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка удаления из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Delete Space",
+        "tags": [
+          "spaces"
+        ]
+      },
+      "get": {
+        "description": "Поля пространства остаются на верхнем уровне. Материалы включают оригиналы и доступные привязки; limit/offset применяются только к materials.items. tests содержит тесты выбранного пространства с числом вопросов и сложностью, summaries — выжимки отдельных материалов. space_summary — сохранённая общая выжимка, если набор доступных источников не изменился. Чужой приватный оригинал не становится доступным из-за привязки или подписки.",
+        "operationId": "get_space_spaces__space_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Количество материалов на странице",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "description": "Количество материалов на странице",
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Количество пропускаемых материалов",
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Количество пропускаемых материалов",
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceDetailsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Своё пространство не найдено"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка получения пространства из БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить своё пространство с материалами, тестами и выжимками",
+        "tags": [
+          "spaces"
+        ]
+      },
+      "patch": {
+        "operationId": "update_space_spaces__space_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpaceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Space",
+        "tags": [
+          "spaces"
+        ]
+      }
+    },
+    "/spaces/{space_id}/materials": {
+      "post": {
+        "operationId": "upload_material_spaces__space_id__materials_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_material_spaces__space_id__materials_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaterialRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Пустой файл"
+          },
+          "404": {
+            "description": "Пространство не найдено или принадлежит другому пользователю"
+          },
+          "409": {
+            "description": "Файл с таким содержимым уже есть в каталоге"
+          },
+          "413": {
+            "description": "Превышен допустимый размер файла"
+          },
+          "415": {
+            "description": "Расширение файла не поддерживается"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка сохранения файла или записи в БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Загрузить материал в своё пространство",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/spaces/{space_id}/materials/{material_id}": {
+      "post": {
+        "operationId": "add_existing_material_spaces__space_id__materials__material_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceMaterialRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Своё пространство или доступный материал не найден"
+          },
+          "409": {
+            "description": "Материал уже есть в пространстве"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка сохранения связи в БД"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Добавить существующий материал в своё пространство",
+        "tags": [
+          "materials"
+        ]
+      }
+    },
+    "/spaces/{space_id}/preview": {
+      "get": {
+        "description": "Только чтение. Материалы, выжимки и тесты проверяются по доступности исходных пространств. Привязка и подписка не открывают приватные источники. limit/offset применяются только к materials.items.",
+        "operationId": "preview_space_spaces__space_id__preview_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceDetailsRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется авторизация"
+          },
+          "404": {
+            "description": "Пространство не найдено или недоступно"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "description": "Ошибка получения пространства"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Предпросмотр своего или публичного пространства",
+        "tags": [
+          "spaces"
+        ]
+      }
+    },
+    "/spaces/{space_id}/subscription": {
+      "delete": {
+        "operationId": "unsubscribe_spaces__space_id__subscription_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Unsubscribe",
+        "tags": [
+          "subscriptions"
+        ]
+      },
+      "post": {
+        "operationId": "subscribe_spaces__space_id__subscription_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceSubscriptionRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Subscribe",
+        "tags": [
+          "subscriptions"
+        ]
+      }
+    },
+    "/subjects": {
+      "get": {
+        "operationId": "list_subjects_subjects_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SubjectRead"
+                  },
+                  "title": "Response List Subjects Subjects Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Subjects",
+        "tags": [
+          "subjects"
+        ]
+      }
+    }
+  }
+}
