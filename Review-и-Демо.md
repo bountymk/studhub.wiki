@@ -23,8 +23,8 @@
 
 #### 4) Бэкенд (BE) и инфраструктура *(Уколов Максим, Лихачев Роман)*
 
-- Реализован REST API на **FastAPI + SQLAlchemy + PostgreSQL + S3 + Supabase Auth (JWT ES256/JWKS)** с полной документацией в [API](API), [База данных](База-данных) и Swagger UI: CRUD пространств и живые подписки, одиночная и пакетная загрузка (до 20 МБ, дедупликация SHA-256), разделение сущностей `Material` и `SpaceMaterial` (`UNIQUE(space_id, material_id)`), безопасная отдача предпросмотра, неблокирующая генерация выжимок/PDF и тестов.
-- Внедрена защита по **OWASP Top 10** (IDOR `404`/`403`, параметризация SQL, валидация MIME/размера), настроен CI/CD в GitHub Actions с `job security` (`Gitleaks`, `pip-audit`, `Bandit`, `Trivy`), развёрнут стенд в **Yandex Cloud** на Docker Compose с логированием и `healthcheck`.
+- Реализован REST API на **FastAPI + SQLAlchemy + PostgreSQL + Supabase Auth (JWT ES256/JWKS)** с полной документацией в [API](API), [База данных](База-данных) и Swagger UI: CRUD пространств и живые подписки, одиночная и пакетная загрузка (до 5 файлов, до 20 МБ каждый, дедупликация SHA-256), разделение сущностей `Material` и `SpaceMaterial` (`UNIQUE(space_id, material_id)`), безопасная отдача предпросмотра, генерация тестов, фоновая генерация выжимок с опросом статуса и экспорт сохранённой выжимки в PDF; файлы хранятся в Docker-томе.
+- Реализованы меры защиты с учётом **OWASP Top 10** (IDOR `404`/`403`, параметризация SQL, валидация расширения/размера), настроен CI в GitHub Actions с `job security` (`Gitleaks`, `pip-audit`, `Bandit`, `Trivy`), развёрнут стенд в **Yandex Cloud** на Docker Compose с логированием и `healthcheck`.
 
 #### 5) Тестирование (Testing) *(Зудилин Максим)*
 
