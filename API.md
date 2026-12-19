@@ -1,7 +1,7 @@
 # REST API STUDHUB
 
-**Проект:** STUDHUB. **Актуальность:** 14 декабря 2026 года.
-**Версия реализации:** [`master`, `834c192`](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e).
+**Проект:** STUDHUB. **Актуальность:** указанная ниже версия master.
+**Версия реализации:** [`master`, `01534b6`](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744).
 Страница описывает реализацию указанной версии. Проверка документации командой ещё не подтверждена.
 
 ## 1. Назначение, адреса и форматы
@@ -31,7 +31,7 @@ Authorization: Bearer <ACCESS_TOKEN>
 
 ## 2. Полный каталог прикладных маршрутов
 
-Таблицы содержат все 43 операции экспортируемого backend OpenAPI данной версии.
+Таблицы содержат все 49 операций экспортируемого backend OpenAPI данной версии.
 Колонка «Успех» описывает успешные ответы; общие ошибки и ограничения рассмотрены ниже.
 
 ### 2.1. Состояние и справочники
@@ -74,7 +74,7 @@ Authorization: Bearer <ACCESS_TOKEN>
 | `GET` | `/api/v1/dashboard` | JWT | Получить пространства и последние материалы главного экрана | `200` |
 | `GET` | `/api/v1/materials` | JWT | Получить каталог материалов | `200` |
 | `POST` | `/api/v1/materials/upload` | JWT | Загрузить от 1 до 5 материалов в своё пространство одной пачкой | `201` |
-| `PATCH` | `/api/v1/materials/{material_id}` | JWT | Изменить название и предмет своего материала | `200` |
+| `PATCH` | `/api/v1/materials/{material_id}` | JWT | Изменить метаданные и расположение своего материала | `200` |
 | `POST` | `/api/v1/materials/{material_id}/download-link` | JWT | Создать временную ссылку на скачивание | `200` |
 | `GET` | `/api/v1/materials/{material_id}/file` | HMAC-ссылка | Скачать материал по временной ссылке | `200` |
 | `PATCH` | `/api/v1/materials/{material_id}/privacy` | JWT | Изменить приватность своего материала | `200` |
@@ -107,7 +107,20 @@ Authorization: Bearer <ACCESS_TOKEN>
 | `POST` | `/api/v1/tests/{test_id}/copy` | JWT | Скопировать доступный тест в своё пространство | `201` |
 | `POST` | `/api/v1/tests/{test_id}/submit` | JWT | Проверить ответы и сохранить результат прохождения | `200` |
 
-### 2.7. Ограниченный шлюз Supabase
+### 2.7. Фоновые задания
+
+| Метод | Путь | Доступ | Назначение | Успех |
+|---|---|---|---|---|
+| `GET` | `/api/v1/jobs/{job_id}` | JWT | Получить статус своей фоновой задачи | `200` |
+| `GET` | `/api/v1/jobs/{job_id}/result` | JWT | Получить результат своей завершённой задачи | `200, 202` |
+| `POST` | `/api/v1/materials/{material_id}/parse-jobs` | JWT | Поставить разбор структуры своего материала в фон | `202` |
+| `POST` | `/api/v1/spaces/{space_id}/summary/jobs` | JWT | Поставить генерацию выжимки в фон | `202` |
+| `POST` | `/api/v1/spaces/{space_id}/summary/pdf-jobs` | JWT | Поставить PDF-экспорт сохранённой выжимки в фон | `202` |
+| `POST` | `/api/v1/spaces/{space_id}/tests/jobs` | JWT | Поставить генерацию теста в фон | `202` |
+
+POST возвращает `202` и идентификатор задания. GET статуса возвращает `queued`, `running`, `succeeded` или `failed`. GET результата возвращает `202` до готовности, `200` при успехе, `409` при ошибке; истёкшее задание — `410`, чужое — `404`. При превышении лимита ожидающих задач — `429`. Интерфейс генерации выжимки опрашивает статус каждые 1,5 секунды в течение 10 минут. Тесты и PDF-экспорт в интерфейсе пока используют прежние синхронные маршруты.
+
+### 2.8. Ограниченный шлюз Supabase
 
 Эти операции обслуживает `/auth/v1/{action}`. Они намеренно исключены из
 автоматического OpenAPI через `include_in_schema=False`; это шлюз протокола
@@ -333,10 +346,10 @@ Backend использует синхронную генерацию batch и re
 
 [Архитектура](Архитектура) · [База данных](База-данных) · [Swagger и OpenAPI](Swagger-и-OpenAPI).
 
-- [backend/app/main.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/main.py)
-- [backend/app/api](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/api)
-- [backend/app/schemas](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/schemas)
-- [backend/app/core/security.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/core/security.py)
-- [backend/app/core/material_access.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/core/material_access.py)
-- [backend/app/core/ml_errors.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/core/ml_errors.py)
-- [ml/app/main.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/ml/app/main.py)
+- [backend/app/main.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/main.py)
+- [backend/app/api](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/api)
+- [backend/app/schemas](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/schemas)
+- [backend/app/core/security.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/core/security.py)
+- [backend/app/core/material_access.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/core/material_access.py)
+- [backend/app/core/ml_errors.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/core/ml_errors.py)
+- [ml/app/main.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/ml/app/main.py)

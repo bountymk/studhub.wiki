@@ -1,8 +1,7 @@
 {
   "repository": "https://github.com/bountymk/studhub",
-  "revision": "834c192298ede4bc4643a7c0d3c463c87e12fd5e",
+  "revision": "01534b60bb4a6a7fe6333b4af7dafda4bac14744",
   "branch": "master",
-  "export_date": "2026-12-14",
   "backend_entrypoint": "backend/app/main.py:app",
   "ml_entrypoint": "ml/app/main.py:app",
   "method": "app.openapi() in an isolated container without network, database or credentials"

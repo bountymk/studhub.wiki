@@ -1,14 +1,14 @@
 # Swagger и OpenAPI STUDHUB
 
-**Проект:** STUDHUB. **Актуальность:** 14 декабря 2026 года.
-**Версия реализации:** [`master`, `834c192`](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e).
+**Проект:** STUDHUB. **Актуальность:** указанная ниже версия master.
+**Версия реализации:** [`master`, `01534b6`](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744).
 Страница описывает реализацию указанной версии. Проверка документации командой ещё не подтверждена.
 
 ## 1. Назначение спецификации
 
 OpenAPI — машиночитаемое описание маршрутов, параметров и моделей. Swagger UI —
 интерфейс просмотра и ручного вызова этих маршрутов. Документация описывает
-контракты исходников версии `834c192`; открытый на другом сервере Swagger
+контракты исходников версии `01534b6`; открытый на другом сервере Swagger
 соответствует установленному там коду и может отличаться до его обновления.
 
 | Ресурс | Расположение |
@@ -21,10 +21,10 @@ OpenAPI — машиночитаемое описание маршрутов, п
 | Внутренний ML OpenAPI 3.1.0 | [Скачать ml-openapi.json](https://raw.githubusercontent.com/wiki/bountymk/studhub/specifications/ml-openapi.json) |
 | Версия и способ выгрузки | [source-version.json](https://raw.githubusercontent.com/wiki/bountymk/studhub/specifications/source-version.json) |
 
-Схема backend содержит 39 путей / 43 операции, схема ML — 8 путей / 8 операций.
+Схема backend содержит 45 путей / 49 операций, схема ML — 8 путей / 8 операций.
 JSON получен вызовом `app.openapi()` в изолированных контейнерах без сети,
 подключения БД и переменных с ключами; пользовательские материалы не использовались.
-Обе схемы проверены `openapi-spec-validator`.
+Обе спецификации экспортированы из текущих приложений и прошли `openapi-spec-validator`.
 
 Спецификации хранятся в Git-репозитории Wiki в `specifications/`. Если просмотр
 raw-файлов ограничен правами GitHub, их можно получить клонированием Wiki:
@@ -65,6 +65,8 @@ JSON-модели — Pydantic в `backend/app/schemas`. Спецификаци�
 Подмены сессии выполняются через Authorize → Logout → новый токен.
 
 ## 4. Основные ручные проверки контракта
+
+Фоновая выжимка: POST `/api/v1/spaces/{space_id}/summary/jobs` → `202`, скопировать `id`; GET `/api/v1/jobs/{job_id}` до `succeeded` или `failed`; GET `/api/v1/jobs/{job_id}/result` → `200` с выжимкой при успехе. Для PDF-задания результат бинарный. Проверки с реальными материалами требуют разрешения владельца.
 
 | Сценарий | Шаги | Ожидается |
 |---|---|---|
@@ -134,7 +136,7 @@ python -m openapi_spec_validator openapi.json
 
 | Проверка | Состояние |
 |---|---|
-| Описания сверены с master `834c192` | Выполнено |
+| Описания сверены с master `01534b6` | Выполнено |
 | Экспортированы backend и ML OpenAPI без сети/БД/ключей | Выполнено |
 | Обе спецификации прошли OpenAPI-валидацию | Выполнено |
 | Схема `db/init` создана в отдельной PostgreSQL: 10 таблиц | Выполнено |
@@ -152,9 +154,9 @@ python -m openapi_spec_validator openapi.json
 
 [Архитектура](Архитектура) · [База данных](База-данных) · [REST API](API).
 
-- [backend/app/main.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/main.py)
-- [backend/app/api/auth.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/api/auth.py)
-- [backend/app/schemas](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/app/schemas)
-- [backend/tests](https://github.com/bountymk/studhub/tree/834c192298ede4bc4643a7c0d3c463c87e12fd5e/backend/tests)
-- [ml/app/main.py](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/ml/app/main.py)
-- [db/init/01_schema.sql](https://github.com/bountymk/studhub/blob/834c192298ede4bc4643a7c0d3c463c87e12fd5e/db/init/01_schema.sql)
+- [backend/app/main.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/main.py)
+- [backend/app/api/auth.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/api/auth.py)
+- [backend/app/schemas](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/app/schemas)
+- [backend/tests](https://github.com/bountymk/studhub/tree/01534b60bb4a6a7fe6333b4af7dafda4bac14744/backend/tests)
+- [ml/app/main.py](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/ml/app/main.py)
+- [db/init/01_schema.sql](https://github.com/bountymk/studhub/blob/01534b60bb4a6a7fe6333b4af7dafda4bac14744/db/init/01_schema.sql)

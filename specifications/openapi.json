@@ -25,6 +25,129 @@
         "title": "AnswerOption",
         "type": "object"
       },
+      "BackgroundJobRead": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JobError"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "summary",
+              "test",
+              "summary_pdf",
+              "material_parse"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "material_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Material Id"
+          },
+          "result_url": {
+            "readOnly": true,
+            "title": "Result Url",
+            "type": "string"
+          },
+          "space_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Space Id"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "status_url": {
+            "readOnly": true,
+            "title": "Status Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "space_id",
+          "material_id",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "expires_at",
+          "error",
+          "status_url",
+          "result_url"
+        ],
+        "title": "BackgroundJobRead",
+        "type": "object"
+      },
       "Body_check_material_duplicate_materials_duplicates_check_post": {
         "properties": {
           "file": {
@@ -73,6 +196,29 @@
             "title": "File",
             "type": "string"
           },
+          "is_public": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Public"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
+          },
           "title": {
             "anyOf": [
               {
@@ -83,7 +229,7 @@
                 "type": "null"
               }
             ],
-            "description": "По умолчанию имя файла без расширения",
+            "description": "По умолчанию имя файла с расширением",
             "title": "Title"
           }
         },
@@ -106,11 +252,34 @@
             "title": "Files",
             "type": "array"
           },
+          "is_public": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Public"
+          },
           "space_id": {
             "description": "UUID своего целевого пространства",
             "format": "uuid",
             "title": "Space Id",
             "type": "string"
+          },
+          "subject_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject Id"
           }
         },
         "required": [
@@ -585,6 +754,34 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "JobError": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "http_status": {
+            "title": "Http Status",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "http_status",
+          "retryable"
+        ],
+        "title": "JobError",
+        "type": "object"
+      },
       "JsonValue": {},
       "LearnerChoice": {
         "additionalProperties": false,
@@ -841,6 +1038,37 @@
         "title": "MaterialPage",
         "type": "object"
       },
+      "MaterialParseResult": {
+        "properties": {
+          "material_id": {
+            "format": "uuid",
+            "title": "Material Id",
+            "type": "string"
+          },
+          "page_count": {
+            "title": "Page Count",
+            "type": "integer"
+          },
+          "status": {
+            "const": "ready",
+            "title": "Status",
+            "type": "string"
+          },
+          "structure": {
+            "additionalProperties": true,
+            "title": "Structure",
+            "type": "object"
+          }
+        },
+        "required": [
+          "material_id",
+          "status",
+          "page_count",
+          "structure"
+        ],
+        "title": "MaterialParseResult",
+        "type": "object"
+      },
       "MaterialPrivacyUpdate": {
         "additionalProperties": false,
         "properties": {
@@ -983,6 +1211,24 @@
         "additionalProperties": false,
         "minProperties": 1,
         "properties": {
+          "authors": {
+            "description": "Пустая строка сбрасывает автора на «Не указан»",
+            "maxLength": 500,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Authors",
+            "type": "string"
+          },
+          "is_public": {
+            "description": "Публичность материала независимо от пространства",
+            "title": "Is Public",
+            "type": "boolean"
+          },
+          "space_id": {
+            "description": "Перенести оригинал в другое своё пространство; null запрещён",
+            "format": "uuid",
+            "title": "Space Id",
+            "type": "string"
+          },
           "subject_id": {
             "description": "UUID существующего предмета; null запрещён",
             "format": "uuid",
@@ -1549,6 +1795,7 @@
           "title": {
             "maxLength": 200,
             "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]+$",
             "title": "Title",
             "type": "string"
           }
@@ -1875,6 +2122,7 @@
               {
                 "maxLength": 200,
                 "minLength": 1,
+                "pattern": "^[^\\x00-\\x1f\\x7f]+$",
                 "type": "string"
               },
               {
@@ -2823,6 +3071,167 @@
         ]
       }
     },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "description": "queued → running → succeeded/failed. Проверяется владелец задачи и доступ к её объекту.",
+        "operationId": "job_status_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить статус своей фоновой задачи",
+        "tags": [
+          "background-jobs"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}/result": {
+      "get": {
+        "description": "202 — ждать; 200 — JSON/PDF; 409 — задача failed или результат устарел; 410 — истёк срок хранения.",
+        "operationId": "job_result_api_v1_jobs__job_id__result_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Job Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/app__schemas__space_summary__SpaceSummaryRead"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TestRead"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MaterialParseResult"
+                    }
+                  ],
+                  "title": "Response 200 Job Result Api V1 Jobs  Job Id  Result Get"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Результат ещё не готов"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Получить результат своей завершённой задачи",
+        "tags": [
+          "background-jobs"
+        ]
+      }
+    },
     "/api/v1/materials": {
       "get": {
         "operationId": "list_catalog_materials_api_v1_materials_get",
@@ -2875,6 +3284,7 @@
                 {
                   "maxLength": 200,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]+$",
                   "type": "string"
                 },
                 {
@@ -2897,7 +3307,9 @@
                 "title_asc",
                 "title_desc",
                 "popular",
-                "size"
+                "popular_asc",
+                "size",
+                "size_asc"
               ],
               "title": "Sort",
               "type": "string"
@@ -2968,7 +3380,7 @@
     },
     "/api/v1/materials/upload": {
       "post": {
-        "description": "multipart/form-data: один space_id и повторяющееся поле files (PDF, DOCX, TXT). Названия берутся из имён файлов без расширения; автор и предмет определяются сервером. Текущий лимит размера применяется к каждому файлу. Сохраняются либо все материалы, либо ни один: ошибка любого файла откатывает пачку и удаляет новые файлы. Дубли по содержимому проверяются внутри пачки и во всём каталоге. Результат возвращается в порядке переданных файлов.",
+        "description": "multipart/form-data: один space_id и повторяющееся поле files (PDF, DOCX, TXT). Названия берутся из имён файлов с расширением; автор определяется сервером. Необязательные subject_id и is_public применяются ко всей пачке; без них используются предмет и публичность выбранного пространства. Текущий лимит размера применяется к каждому файлу. Сохраняются либо все материалы, либо ни один: ошибка любого файла откатывает пачку и удаляет новые файлы. Дубли по содержимому проверяются внутри пачки и во всём каталоге. Результат возвращается в порядке переданных файлов.",
         "operationId": "upload_materials_api_v1_materials_upload_post",
         "requestBody": {
           "content": {
@@ -3027,7 +3439,7 @@
     },
     "/api/v1/materials/{material_id}": {
       "patch": {
-        "description": "Автор в своём исходном пространстве передаёт title и/или subject_id. Пустое тело, null, лишние поля и несуществующий предмет запрещены. Изменяется оригинал, поэтому новые метаданные видны во всех его привязках. Файл, автор, исходное пространство и его предмет не меняются.",
+        "description": "Автор в своём исходном пространстве передаёт title, authors, subject_id, space_id и/или is_public. Пустое тело, null, лишние поля и несуществующий предмет запрещены. Изменяется оригинал, поэтому новые метаданные видны во всех его привязках. space_id переносит оригинал только в своё пространство. Сохранённые другими связи остаются. Файл и автор не меняются; предмет материала изменяется только через subject_id. Все переданные изменения сохраняются одной транзакцией.",
         "operationId": "update_material_api_v1_materials__material_id__patch",
         "parameters": [
           {
@@ -3083,7 +3495,7 @@
             "HTTPBearer": []
           }
         ],
-        "summary": "Изменить название и предмет своего материала",
+        "summary": "Изменить метаданные, пространство и публичность своего материала",
         "tags": [
           "materials"
         ]
@@ -3224,6 +3636,73 @@
         "summary": "Скачать материал по временной ссылке",
         "tags": [
           "catalog"
+        ]
+      }
+    },
+    "/api/v1/materials/{material_id}/parse-jobs": {
+      "post": {
+        "description": "Локальный разбор PDF/DOCX/TXT в worker; без вызова ML-провайдера.",
+        "operationId": "queue_parse_api_v1_materials__material_id__parse_jobs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "material_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Material Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Поставить разбор структуры своего материала в фон",
+        "tags": [
+          "background-jobs"
         ]
       }
     },
@@ -3581,6 +4060,157 @@
         ]
       }
     },
+    "/api/v1/spaces/{space_id}/summary/jobs": {
+      "post": {
+        "description": "202 только ставит задачу. Документы отправляются в ML отдельным worker после повторной проверки прав.",
+        "operationId": "queue_summary_api_v1_spaces__space_id__summary_jobs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SummaryGenerate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Options"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Поставить генерацию выжимки в фон",
+        "tags": [
+          "background-jobs"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/summary/pdf-jobs": {
+      "post": {
+        "description": "Не запускает ML повторно; PDF создаётся только из текущей сохранённой выжимки.",
+        "operationId": "queue_pdf_api_v1_spaces__space_id__summary_pdf_jobs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Поставить PDF-экспорт сохранённой выжимки в фон",
+        "tags": [
+          "background-jobs"
+        ]
+      }
+    },
     "/api/v1/spaces/{space_id}/tests/generate": {
       "post": {
         "description": "Выбранные материалы должны быть доступны и находиться в пространстве напрямую или через привязку. Синхронный вызов ML без очереди; ответ содержит сохранённый тест без ключей ответов.",
@@ -3648,6 +4278,82 @@
         "summary": "Создать и сохранить тест в своём пространстве",
         "tags": [
           "tests"
+        ]
+      }
+    },
+    "/api/v1/spaces/{space_id}/tests/jobs": {
+      "post": {
+        "operationId": "queue_test_api_v1_spaces__space_id__tests_jobs_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "space_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Space Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestGenerate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BackgroundJobRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Требуется действующий JWT"
+          },
+          "404": {
+            "description": "Свой объект или задача не найдены"
+          },
+          "409": {
+            "description": "Уже есть активная задача или изменились источники"
+          },
+          "410": {
+            "description": "Срок хранения задачи истёк"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "description": "Превышено число активных задач пользователя"
+          },
+          "503": {
+            "description": "Очередь или хранилище недоступны"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Поставить генерацию теста в фон",
+        "tags": [
+          "background-jobs"
         ]
       }
     },
@@ -3921,6 +4627,7 @@
                 {
                   "maxLength": 200,
                   "minLength": 1,
+                  "pattern": "^[^\\x00]+$",
                   "type": "string"
                 },
                 {
@@ -4158,6 +4865,7 @@
     },
     "/health": {
       "get": {
+        "description": "Liveness: the HTTP process is accepting requests.",
         "operationId": "health_health_get",
         "responses": {
           "200": {
@@ -4174,6 +4882,7 @@
     },
     "/health/db": {
       "get": {
+        "description": "Readiness: PostgreSQL can execute a request.",
         "operationId": "health_db_health_db_get",
         "responses": {
           "200": {
@@ -4183,6 +4892,9 @@
               }
             },
             "description": "Successful Response"
+          },
+          "503": {
+            "description": "База данных недоступна"
           }
         },
         "summary": "Health Db"
